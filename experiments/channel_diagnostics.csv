@@ -1,0 +1,6 @@
+diagnostic,value,category
+Choi min eig (d=+0.08),0.037031331254210896,Channel CP (Table IV)
+Choi min eig (d=-0.08),0.03703133125421086,Channel CP (Table IV)
+Output trace dist (d=+-0.08),0.0004168004344827225,State sep. (Table IV)
+Commuting max Frob. diff,5.151632230046717e-16,Null control
+Principal-log CCP min eig (49/50 >= 0; 1 outlier),-0.517027598371023,Log CCP (Sec. VIII-C)

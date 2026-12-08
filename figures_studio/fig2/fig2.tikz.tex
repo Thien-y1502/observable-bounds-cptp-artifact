@@ -1,0 +1,137 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+
+% Okabe-Ito colorblind-safe publication palette
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiBlueBg}{HTML}{EFF6FB}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiGreenBg}{HTML}{EEF8F4}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiOrangeBg}{HTML}{FDF2EB}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiPurpleBg}{HTML}{FAF1F6}
+\definecolor{oiGold}{HTML}{B87D00}
+\definecolor{oiGoldBg}{HTML}{FDF8EA}
+\definecolor{oiSlate}{HTML}{2C3E50}
+\definecolor{oiSlateBg}{HTML}{F4F6F8}
+
+\newcommand{\btitle}[1]{{\rmfamily\fontsize{9.8}{11.5}\selectfont\bfseries #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\fontsize{9.5}{11.5}\selectfont,
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  oarr/.style={->, line width=1.15pt, rounded corners=3pt},
+  lblpill/.style={
+    font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
+    fill=white, inner sep=2.2pt, rounded corners=1.5pt, align=center
+  },
+  box/.style={
+    draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
+    inner sep=6.5pt, align=center
+  },
+  hdr/.style={
+    font=\rmfamily\fontsize{10.2}{12}\selectfont\bfseries, anchor=west
+  },
+  layerframe/.style={
+    draw=#1, fill=#1Bg!42!white, line width=1.15pt, dashed, rounded corners=5pt,
+    inner sep=10pt
+  }
+]
+
+% =====================================================================
+% LAYER 1 (TOP): CHRONOLOGICAL FOUR-FACTOR CPTP CHAIN (Thm. 3)
+% =====================================================================
+\node[box=oiSlate, text width=1.65cm, minimum height=1.65cm] (rho0) at (0, 0) {
+  \btitle{Input}\\[3pt]
+  $\rho_0 \in \mathcal{D}(\mathsf{H})$
+};
+
+\node[box=oiOrange, text width=2.85cm, minimum height=1.65cm, right=0.52cm of rho0] (k1) {
+  \btitle{Factor 1 ($\Delta t=0$)}\\[3pt]
+  $e^{\varepsilon c_{0,s}\mathcal{A}}$\\
+  Unitary kick (CPTP)
+};
+
+\node[box=oiBlue, text width=3.35cm, minimum height=1.65cm, right=0.52cm of k1] (k2) {
+  \btitle{Factor 2 ($\Delta t=\varepsilon/2$)}\\[3pt]
+  $e^{\varepsilon(\frac{1}{2}\mathcal{L}+\xi_{2,s}\mathcal{A})}$\\
+  GKSL ($\xi_{2,s}=c_m-c_{0,s}$)
+};
+
+\node[box=oiGreen, text width=3.35cm, minimum height=1.65cm, right=0.52cm of k2] (k3) {
+  \btitle{Factor 3 ($\Delta t=\varepsilon/2$)}\\[3pt]
+  $e^{\varepsilon(\frac{1}{2}\mathcal{L}+\xi_{3,s}\mathcal{A})}$\\
+  GKSL ($\xi_{3,s}=c_{1,s}-c_m$)
+};
+
+\node[box=oiPurple, text width=2.85cm, minimum height=1.65cm, right=0.52cm of k3] (k4) {
+  \btitle{Factor 4 ($\Delta t=0$)}\\[3pt]
+  $e^{-\varepsilon c_{1,s}\mathcal{A}}$\\
+  Unitary kick (CPTP)
+};
+
+\draw[oarr, oiSlate]  (rho0.east) -- (k1.west);
+\draw[oarr, oiOrange] (k1.east) -- (k2.west);
+\draw[oarr, oiBlue]   (k2.east) -- (k3.west);
+\draw[oarr, oiGreen]  (k3.east) -- (k4.west);
+
+\node[hdr, text=oiBlue] (L1title) at ($(rho0.north west) + (0, 0.44cm)$)
+  {Layer 1: Factorwise CPTP Composition $\mathcal{U}(\varepsilon z_s)$ (Leftmost Factor Acts Last)};
+\begin{scope}[on background layer]
+  \node[layerframe=oiBlue, fit=(L1title)(rho0)(k1)(k2)(k3)(k4)] (L1box) {};
+\end{scope}
+
+% =====================================================================
+% LAYER 2 (BOTTOM): MATCHED SIGNATURE OBSTRUCTION VS. COMMUTING BOUNDARY
+% =====================================================================
+\coordinate (L2topY) at ($(L1box.south) + (0, -0.92cm)$);
+
+\node[box=oiSlate, text width=4.85cm, minimum height=1.88cm, anchor=north west] (sig2)
+  at ($(rho0.west |- L2topY) + (0, -0.58cm)$) {
+  \btitle{Degree-2 Signature Indistinguishability}\\[3pt]
+  $S_{\le 2}(z_+) = S_{\le 2}(z_-)$ and $M_+ = M_- = 1/4$\\
+  Any degree-2 predictor $F_2$ outputs one value
+};
+
+\node[box=oiOrange, text width=5.65cm, minimum height=1.88cm, right=0.62cm of sig2] (obs) {
+  \btitle{Cubic Double-Commutator Separation}\\[3pt]
+  $P_{3,+}-P_{3,-} = 2d_0[[\mathcal{L},\mathcal{A}],\mathcal{L}]$,\;\; $\eta = |\mathrm{Tr}[O\mathcal{C}(\rho)]|>0$\\
+  Minimax error $\mathfrak{E}_2(\varepsilon) \ge \tfrac{1}{2} d_0 \eta \varepsilon^3$ ($0<\varepsilon\le\varepsilon_0$)
+};
+
+\path let \p1=(obs.east), \p2=(k4.east), \n1={\x2-\x1-0.62cm-13pt} in
+  node[box=oiGreen, text width=\n1, minimum height=1.88cm, anchor=west] (comm)
+  at ($(obs.east) + (0.62cm, 0)$) {
+  \btitle{Certification \& Null Boundaries}\\[3pt]
+  $S_{\le 3}$ match $\implies O(\varepsilon^4)$ error (Thm.~1)\\
+  $[\mathcal{L},\mathcal{A}]=0 \implies \mathcal{U}(z)=\exp(h\mathcal{L}+x\mathcal{A})$\\
+  Factorwise CPTP needs no single GKSL log
+};
+
+\draw[oarr, oiOrange] (sig2.east) -- (obs.west);
+\draw[oarr, oiGreen]  (obs.east) -- (comm.west);
+
+\node[hdr, text=oiGreen] (L2title) at ($(sig2.north west) + (0, 0.44cm)$)
+  {Layer 2: Information Obstruction \& Physical Boundaries};
+\begin{scope}[on background layer]
+  \node[layerframe=oiGreen, fit=(L2title)(sig2)(obs)(comm)] (L2box) {};
+\end{scope}
+
+% Orthogonal connectors from Layer 1 -> Layer 2 clear of L2title!
+\coordinate (midGap) at ($(L1box.south)!0.50!(L2box.north)$);
+\coordinate (dropObs) at ($(obs.north) + (1.20cm, 0)$);
+\draw[oarr, oiBlue, line width=1.2pt] (k2.south) |- (midGap) -| (dropObs);
+
+\coordinate (dropComm) at ($(comm.north) + (-0.40cm, 0)$);
+\draw[oarr, oiPurple, line width=1.2pt] (k4.south) |- (midGap) -| (dropComm);
+
+\end{tikzpicture}
+\end{document}

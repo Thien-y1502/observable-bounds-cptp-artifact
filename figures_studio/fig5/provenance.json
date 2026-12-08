@@ -1,0 +1,32 @@
+{
+  "stem": "fig5",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:53:24.179384+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig5.pdf",
+      "sha256": "d6076fee4ddbbb9198ff2637103f11d240aedc5d201263108fe43b827a816bb2"
+    },
+    "svg": {
+      "file": "fig5.svg",
+      "sha256": "9e91c0c0d50d6dbfe34edfc496978e35026994119ae68aa46b3802f30bcdc7a2"
+    },
+    "png": {
+      "file": "fig5.png",
+      "sha256": "3c799a4a5f9052205c37e4bbe3d630642087bb12300da2b5f7ea1446acc2dc56"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "480ed6c6933d8945632e14465952cc0427bdaca299bdbb641103b7e63ae338ae"
+    },
+    {
+      "path": "channel_diagnostics.csv",
+      "sha256": "0404c07d63fb28ef28a4ada40e27fd6b9c0a1eb43a4c5eb94e9cac9c4d59ed78"
+    }
+  ],
+  "notes": "V2 Fig 5 (NEW) 3rd-order operator differences and channel diagnostics from frozen Tables II-IV"
+}
