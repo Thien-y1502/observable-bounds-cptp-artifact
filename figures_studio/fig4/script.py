@@ -23,7 +23,7 @@ norm_val = np.array([float(r["delta_R_over_eps3"]) for r in rows])
 asym = float(rows[0]["analytic_coeff"])
 
 preset = qk.apply_style("ieee_journal", base_font=9.8, title_font=10.2, tick_font=9.2, legend_font=9.0)
-fig, ax = plt.subplots(figsize=(preset["width_1col"] * 1.48, 3.05), constrained_layout=True)
+fig, ax = plt.subplots(figsize=(preset["width_1col"] * 1.48, 3.25), constrained_layout=True)
 
 ax.plot(eps, norm_val, color=qk.OI["blue"], marker="o", linestyle="-", label=r"Recorded $\Delta R(\varepsilon)/\varepsilon^3$")
 ax.axhline(asym, color=qk.OI["orange"], linestyle="--", linewidth=1.7, label=r"Analytic $2d_0\mathrm{Tr}[O\mathcal{C}(\rho)] = -0.099016$")
@@ -34,7 +34,7 @@ ax.set_ylim(-0.104, -0.042)
 ax.set_xlabel(r"Joint path scaling parameter $\varepsilon$")
 ax.set_ylabel(r"Normalized response $\Delta R(\varepsilon)/\varepsilon^3$")
 ax.set_title(r"Cubic Leading Coefficient Convergence ($d = \pm d_0$)")
-ax.legend(loc="upper left")
+qk.place_top_legend(fig, ncol=1, y=1.01, fontsize=8.8)
 
 qk.ortho_callout(
     ax,

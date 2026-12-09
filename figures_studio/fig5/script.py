@@ -29,7 +29,7 @@ asym_abs = np.array([float(r["analytic_asymptote_abs"]) for r in cubic_rows])
 minimax_lb = np.array([float(r["minimax_lb_abs"]) for r in cubic_rows])
 
 preset = qk.apply_style("ieee_journal", base_font=9.8, title_font=10.2, tick_font=9.2, legend_font=9.0)
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.30), gridspec_kw={"width_ratios": [1.22, 1.0]}, constrained_layout=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.55), gridspec_kw={"width_ratios": [1.22, 1.0]}, constrained_layout=True)
 
 # Panel (a): Table II 3rd-order operator word coefficients + Table IV/Sec. VIII-C channel eigenvalues
 labels_a = [
@@ -79,14 +79,14 @@ ax2.axhline(comm_floor, linestyle=":", color=qk.OI["slate"], linewidth=1.6, labe
 
 qk.style_axes(ax2, grid="major")
 ax2.set_xlim(0.016, 0.62)
-ax2.set_ylim(1.0e-17, 1.0e5)
+ax2.set_ylim(1.0e-17, 1.0e0)
 ax2.set_xticks([0.02, 0.05, 0.10, 0.20, 0.50])
 ax2.set_xticklabels(["0.02", "0.05", "0.10", "0.20", "0.50"])
 ax2.xaxis.set_minor_formatter(NullFormatter())
 ax2.set_xlabel(r"Path scaling parameter $\varepsilon$")
 ax2.set_ylabel(r"Magnitude $|\Delta R(\varepsilon)|$ / residual")
 ax2.set_title(r"(b) Cubic Scaling vs. Commuting Null Floor")
-ax2.legend(loc="upper left", fontsize=8.8)
+qk.place_top_legend(fig, ncol=2, y=1.01, fontsize=8.8)
 
 qk.ortho_callout(
     ax2,

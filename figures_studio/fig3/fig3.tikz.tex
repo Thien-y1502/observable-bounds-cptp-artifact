@@ -33,6 +33,10 @@
     font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
     fill=white, inner sep=2.2pt, rounded corners=1.5pt, align=center
   },
+  lbladj/.style={
+    font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
+    inner sep=1.5pt, align=center
+  },
   box/.style={
     draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
     inner sep=6.5pt, align=center
@@ -60,7 +64,7 @@
 
 % Initial state rho_0 = (0, 1, 0) along +r_y axis
 \draw[->, oiSlate, line width=2.0pt] (O) -- (2.40, 0)
-  node[lblpill, text=oiSlate, above=4pt, pos=0.42] {$\rho_0$: $r_y=1$};
+  node[lbladj, text=oiSlate, above=4pt, pos=0.42] {$\rho_0$: $r_y=1$};
 
 % Pure dephasing contraction along -r_y with clean breathing room above ckick
 \draw[->, oiGreen, line width=1.6pt] (2.30, -0.36) -- (1.35, -0.36);

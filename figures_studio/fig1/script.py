@@ -23,7 +23,7 @@ cp = np.array([float(r["c_plus"]) for r in rows])
 cm = np.array([float(r["c_minus"]) for r in rows])
 
 preset = qk.apply_style("ieee_journal", base_font=9.8, title_font=10.2, tick_font=9.2, legend_font=9.0)
-fig, ax = plt.subplots(figsize=(preset["width_1col"] * 1.48, 3.05), constrained_layout=True)
+fig, ax = plt.subplots(figsize=(preset["width_1col"] * 1.48, 3.25), constrained_layout=True)
 
 ax.axhline(0.0, color="#94A3B8", linewidth=0.9, zorder=1)
 # Show boundary unitary kicks at t=0 and t=1 as dotted vertical segments cleanly
@@ -44,7 +44,7 @@ ax.set_xticks([0.0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0])
 ax.set_xlabel(r"Physical-time coordinate $t \in [0, 1]$")
 ax.set_ylabel(r"Cumulative control $c_s(t)$")
 ax.set_title(r"Matched Second-Level Histories ($q=0,\; M=1/4,\; d=\pm d_0$)")
-ax.legend(loc="upper right", ncol=1)
+qk.place_top_legend(fig, ncol=2, y=1.01, fontsize=8.8)
 
 # Clean orthogonal callouts placed strictly away from x-axis 0.0 and legend!
 qk.ortho_callout(

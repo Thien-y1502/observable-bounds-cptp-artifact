@@ -1,8 +1,8 @@
-# Observable Lower Bounds and CPTP Realizations for Finite Signatures
+# Observable Lower Bounds and CPTP Realizations for Finite Signatures — Reproducibility & Figure Artifact
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Exact matched second-level control histories, degree-three double-commutator minimax lower bounds, quartic degree-3-matched stress tests, factorwise CPTP realization proofs, and qubit channel diagnostics.
+Observable lower bounds, CPTP signature realization checks, and multi-regime diagnostics.
 
 ## Repository Structure
 
