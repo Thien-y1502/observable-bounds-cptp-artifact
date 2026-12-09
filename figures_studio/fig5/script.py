@@ -88,7 +88,7 @@ ax2.xaxis.set_minor_formatter(NullFormatter())
 ax2.set_xlabel(r"Path scaling parameter $\varepsilon$")
 ax2.set_ylabel(r"Magnitude $|\Delta R(\varepsilon)|$ / residual")
 ax2.set_title(r"(b) Cubic Scaling vs. Commuting Null Floor")
-qk.place_panel_top_legend(ax2, ncol=2, fontsize=8.0, title_above=False)
+qk.place_panel_top_legend(ax2, ncol=2, fontsize=8.5, title_above=False)
 
 qk.add_clean_lateral_callout(
     ax2,
