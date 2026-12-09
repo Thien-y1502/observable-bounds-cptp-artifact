@@ -39,7 +39,7 @@
   },
   box/.style={
     draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
-    inner sep=6.5pt, align=center
+    inner sep=6.5pt, align=center, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}
   },
   hdr/.style={
     font=\rmfamily\fontsize{10.2}{12}\selectfont\bfseries, anchor=west
@@ -51,63 +51,64 @@
 ]
 
 % =====================================================================
-% PANEL (a) LEFT: BLOCH y-z INVARIANT SUBSPACE (radius = 2.40 cm)
+% PANEL (a) LEFT: BLOCH y-z INVARIANT SUBSPACE (radius = 2.05 cm)
 % Parametric quadrant trajectories only (zero arc keyword!)
 % =====================================================================
 \coordinate (O) at (0, 0);
 
 \draw[->, oiSlate, line width=0.95pt] (-0.45, 0) -- (3.35, 0) node[right] {$r_y$};
-\draw[->, oiSlate, line width=0.95pt] (0, -3.15) -- (0, 2.65) node[above] {$r_z$};
+\draw[->, oiSlate, line width=0.95pt] (0, -2.75) -- (0, 2.55) node[above] {$r_z$};
 
-\draw[oiSlate!35, dotted, line width=0.95pt]
-  plot[domain=-90:90, samples=72, variable=\t] ({2.40*cos(\t)}, {2.40*sin(\t)});
+\draw[oiSlate!40, dotted, line width=0.95pt]
+  plot[domain=-90:90, samples=72, variable=\t] ({2.05*cos(\t)}, {2.05*sin(\t)});
 
-% Initial state rho_0 = (0, 1, 0) along +r_y axis
-\draw[->, oiSlate, line width=2.0pt] (O) -- (2.40, 0)
-  node[lbladj, text=oiSlate, above=4pt, pos=0.42] {$\rho_0$: $r_y=1$};
+% Initial state rho_0 = (0, 1, 0) along +r_y axis (distinct endpoint marker, no arrowhead clash)
+\draw[oiSlate, line width=2.0pt] (O) -- (2.05, 0)
+  node[lbladj, text=oiSlate, above=4pt, pos=0.48] {$\rho_0$: $r_y=1$};
+\fill[oiSlate] (2.05, 0) circle[radius=2.6pt];
 
-% Pure dephasing contraction along -r_y with clean breathing room above ckick
-\draw[->, oiGreen, line width=1.6pt] (2.30, -0.36) -- (1.35, -0.36);
-\node[lblpill, text=oiGreen, anchor=north west] (dephlbl) at (0.95, -0.50)
+% Pure dephasing contraction inside upper-lower right clear of dotted circle
+\draw[->, oiGreen, line width=1.6pt] (1.92, -0.34) -- (1.05, -0.34);
+\node[lbladj, text=oiGreen, anchor=north west] (dephlbl) at (0.35, -0.44)
   {Dephasing $D_{yz}$\\contracts $r_y$};
 
-% Parametric Hamiltonian rotation indicator (zero arc keyword)
+% Parametric Hamiltonian rotation indicator with label cleanly outside circle
 \draw[->, oiOrange, line width=1.35pt]
-  plot[domain=14:66, samples=48, variable=\t] ({1.80*cos(\t)}, {1.80*sin(\t)});
-\node[lblpill, text=oiOrange, anchor=west] (rotlbl) at (1.58, 1.85)
+  plot[domain=14:66, samples=48, variable=\t] ({1.58*cos(\t)}, {1.58*sin(\t)});
+\node[lbladj, text=oiOrange, anchor=west] (rotlbl) at (1.60, 1.95)
   {Rotation $B_{yz}$\\couples $(r_y,r_z)$};
 
-% Net nested-commutator observable kick along -r_z placed cleanly below dephlbl
-\draw[->, oiBlue, line width=2.1pt] (0.28, 0) -- (0.28, -2.55);
-\fill[oiBlue] (0.28, -2.55) circle[radius=2.5pt];
-\node[box=oiBlue, text width=3.45cm, anchor=west] (ckick) at (1.10, -2.55) {
+% Net nested-commutator observable kick along -r_z axis
+\draw[->, oiBlue, line width=2.1pt] (O) -- (0, -2.05);
+\fill[oiBlue] (0, -2.05) circle[radius=2.6pt];
+\node[box=oiBlue, text width=3.60cm, anchor=west] (ckick) at (1.05, -2.45) {
   \btitle{Cubic Polarization Shift}\\[2pt]
   $\mathcal{C}(\rho_0)$ along $-r_z$\\
   $\Delta r_z \propto -a^2 b = -8\gamma^2\Omega$
 };
-\draw[oarr, oiBlue] (ckick.west) -- (0.34, -2.55);
+\draw[oarr, oiBlue] (ckick.west) -- (0.12, -2.45) |- (0.08, -2.05);
 
 % =====================================================================
 % PANEL (b) RIGHT: ALGEBRAIC DOUBLE-COMMUTATOR MECHANISM (STRICT --|)
 % Shifted comfortably to x = 7.45 so P1box never touches P2box!
 % =====================================================================
-\node[box=oiGreen, text width=6.15cm, minimum height=1.18cm, anchor=north west] (m1)
+\node[box=oiGreen, text width=6.35cm, minimum height=1.18cm, anchor=north west] (m1)
   at (7.45, 2.35) {
   \btitle{Anisotropic Dephasing Drift ($a=2\gamma$)}\\[2pt]
   $D_{yz} = \mathrm{diag}(-a,0)$ contracts $r_y$, preserves $r_z$
 };
 
-\node[box=oiOrange, text width=6.15cm, minimum height=1.18cm, below=0.45cm of m1] (m2) {
+\node[box=oiOrange, text width=6.35cm, minimum height=1.18cm, below=0.45cm of m1] (m2) {
   \btitle{Orthogonal Control ($b=2\Omega$, $H=\Omega\sigma_x$)}\\[2pt]
   $B_{yz} = \bigl(\begin{smallmatrix}0&-b\\b&0\end{smallmatrix}\bigr) \implies [D_{yz}, B_{yz}] = \bigl(\begin{smallmatrix}0&ab\\ab&0\end{smallmatrix}\bigr)$
 };
 
-\node[box=oiBlue, text width=6.15cm, minimum height=1.24cm, below=0.45cm of m2] (m3) {
+\node[box=oiBlue, text width=6.35cm, minimum height=1.24cm, below=0.45cm of m2] (m3) {
   \btitle{Nested Double Commutator $\mathcal{C} = [[\mathcal{L},\mathcal{A}],\mathcal{L}]$}\\[2pt]
   $[[D_{yz}, B_{yz}], D_{yz}] = \bigl(\begin{smallmatrix}0&a^2 b\\-a^2 b&0\end{smallmatrix}\bigr)$ transfers $r_y \to r_z$
 };
 
-\node[box=oiPurple, text width=6.15cm, minimum height=1.18cm, below=0.45cm of m3] (m4) {
+\node[box=oiPurple, text width=6.35cm, minimum height=1.18cm, below=0.45cm of m3] (m4) {
   \btitle{Qubit Probe \& Null Control ($\gamma=0.35,\;\Omega=0.7$)}\\[2pt]
   $\eta(\rho_0,\sigma_z)=0.686 \implies \Delta R/\varepsilon^3 \to -0.099016$\\
   Commuting $H=\Omega\sigma_z \implies [D,B]=0 \implies \Delta R=0$
@@ -129,9 +130,10 @@
   \node[layerframe=oiPurple, fit=(P2title)(m1)(m2)(m3)(m4)] (P2box) {};
 \end{scope}
 
-% Orthogonal connector from nested commutator m3 -> ckick
+% Clean orthogonal connector from nested commutator m3 -> ckick (zero dangling stub!)
+\coordinate (midGapX) at ($(P1box.east)!0.50!(P2box.west)$);
 \draw[oarr, oiBlue, dashed, line width=1.15pt]
-  (m3.west) -| ($(P1box.east)!0.50!(P2box.west)$) |- (ckick.east);
+  (m3.west) -- (m3.west -| midGapX) |- (ckick.east);
 
 \end{tikzpicture}
 \end{document}

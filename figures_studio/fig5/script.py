@@ -28,8 +28,8 @@ abs_dR = np.array([float(r["abs_delta_R"]) for r in cubic_rows])
 asym_abs = np.array([float(r["analytic_asymptote_abs"]) for r in cubic_rows])
 minimax_lb = np.array([float(r["minimax_lb_abs"]) for r in cubic_rows])
 
-preset = qk.apply_style("ieee_journal", base_font=9.8, title_font=10.2, tick_font=9.2, legend_font=9.0)
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.55), gridspec_kw={"width_ratios": [1.22, 1.0]}, constrained_layout=True)
+preset = qk.apply_style("ieee_journal", base_font=9.6, title_font=10.0, tick_font=9.0, legend_font=8.6)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.35), gridspec_kw={"width_ratios": [1.22, 1.0]}, constrained_layout=True)
 
 # Panel (a): Table II 3rd-order operator word coefficients + Table IV/Sec. VIII-C channel eigenvalues
 labels_a = [
@@ -60,22 +60,24 @@ for rect, val in zip(bars, vals_a):
     dy = 0.015 if val >= 0 else -0.018
     ax1.text(rect.get_x() + rect.get_width() / 2.0, val + dy, f"{val:+.3f}", ha="center", va=va, fontsize=8.8, fontweight="bold", color="#1E293B")
 
-qk.ortho_callout(
+qk.add_clean_lateral_callout(
     ax1,
-    r"$49/50$ logs nonnegative;" + "\n" + r"factorwise CPTP intact",
-    xy=(4.0, min_ccp),
-    xytext=(1.75, -0.49),
+    xy=(3.72, min_ccp),
+    xytext=(2.95, -0.49),
+    text=r"$49/50$ logs nonnegative;" + "\n" + r"factorwise CPTP intact",
     color=qk.OI["orange"],
-    mode="hv",
-    fontsize=8.8,
+    side="left",
+    shrinkB=4.0,
+    fontsize=8.6,
+    bold=False,
 )
 
 # Panel (b): Log-log |Delta R(eps)| vs analytic cubic law, minimax lower bound, and commuting null floor
-ax2.loglog(eps, abs_dR, marker="o", linestyle="-", color=qk.OI["blue"], label=r"Observed $|\Delta R(\varepsilon)|$ (Table III)")
-ax2.loglog(eps, asym_abs, linestyle="--", color=qk.OI["orange"], label=r"Leading $2d_0\eta\varepsilon^3$ law")
-ax2.loglog(eps, minimax_lb, linestyle="-.", color=qk.OI["green"], label=r"Minimax bound $d_0\eta\varepsilon^3/2$")
+ax2.loglog(eps, abs_dR, marker="o", linestyle="-", color=qk.OI["blue"], label=r"Observed $|\Delta R(\varepsilon)|$")
+ax2.loglog(eps, asym_abs, linestyle="--", color=qk.OI["orange"], label=r"Leading $2d_0\eta\varepsilon^3$")
+ax2.loglog(eps, minimax_lb, linestyle="-.", color=qk.OI["green"], label=r"Minimax $d_0\eta\varepsilon^3/2$")
 comm_floor = float(diag_rows[3]["value"])
-ax2.axhline(comm_floor, linestyle=":", color=qk.OI["slate"], linewidth=1.6, label=r"Commuting null ($\leq 5.5\times 10^{-16}$)")
+ax2.axhline(comm_floor, linestyle=":", color=qk.OI["slate"], linewidth=1.6, label=r"Commuting ($\leq 5.5\times 10^{-16}$)")
 
 qk.style_axes(ax2, grid="major")
 ax2.set_xlim(0.016, 0.62)
@@ -86,16 +88,19 @@ ax2.xaxis.set_minor_formatter(NullFormatter())
 ax2.set_xlabel(r"Path scaling parameter $\varepsilon$")
 ax2.set_ylabel(r"Magnitude $|\Delta R(\varepsilon)|$ / residual")
 ax2.set_title(r"(b) Cubic Scaling vs. Commuting Null Floor")
-qk.place_top_legend(fig, ncol=2, y=1.01, fontsize=8.8)
+qk.place_panel_top_legend(ax2, ncol=2, fontsize=8.0, title_above=False)
 
-qk.ortho_callout(
+qk.add_clean_lateral_callout(
     ax2,
-    r"9+ orders above" + "\n" + r"commuting roundoff",
-    xy=(0.02, abs_dR[-1]),
-    xytext=(0.14, 1.5e-11),
+    xy=(0.022, minimax_lb[-1]),
+    xytext=(0.15, 1.5e-11),
+    text=r"9+ orders above" + "\n" + r"commuting roundoff",
     color=qk.OI["blue"],
-    mode="hv",
-    fontsize=8.8,
+    side="right",
+    ha="center",
+    shrinkB=6.5,
+    fontsize=8.6,
+    bold=False,
 )
 
 qk.export_figure(

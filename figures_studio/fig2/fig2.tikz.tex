@@ -35,7 +35,7 @@
   },
   box/.style={
     draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
-    inner sep=6.5pt, align=center
+    inner sep=6.5pt, align=center, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}
   },
   hdr/.style={
     font=\rmfamily\fontsize{10.2}{12}\selectfont\bfseries, anchor=west
@@ -49,30 +49,30 @@
 % =====================================================================
 % LAYER 1 (TOP): CHRONOLOGICAL FOUR-FACTOR CPTP CHAIN (Thm. 3)
 % =====================================================================
-\node[box=oiSlate, text width=1.65cm, minimum height=1.65cm] (rho0) at (0, 0) {
+\node[box=oiSlate, text width=1.70cm, minimum height=1.72cm] (rho0) at (0, 0) {
   \btitle{Input}\\[3pt]
   $\rho_0 \in \mathcal{D}(\mathsf{H})$
 };
 
-\node[box=oiOrange, text width=2.85cm, minimum height=1.65cm, right=0.52cm of rho0] (k1) {
+\node[box=oiOrange, text width=2.85cm, minimum height=1.72cm, right=0.52cm of rho0] (k1) {
   \btitle{Factor 1 ($\Delta t=0$)}\\[3pt]
   $e^{\varepsilon c_{0,s}\mathcal{A}}$\\
   Unitary kick (CPTP)
 };
 
-\node[box=oiBlue, text width=3.35cm, minimum height=1.65cm, right=0.52cm of k1] (k2) {
+\node[box=oiBlue, text width=3.35cm, minimum height=1.72cm, right=0.52cm of k1] (k2) {
   \btitle{Factor 2 ($\Delta t=\varepsilon/2$)}\\[3pt]
   $e^{\varepsilon(\frac{1}{2}\mathcal{L}+\xi_{2,s}\mathcal{A})}$\\
   GKSL ($\xi_{2,s}=c_m-c_{0,s}$)
 };
 
-\node[box=oiGreen, text width=3.35cm, minimum height=1.65cm, right=0.52cm of k2] (k3) {
+\node[box=oiGreen, text width=3.35cm, minimum height=1.72cm, right=0.52cm of k2] (k3) {
   \btitle{Factor 3 ($\Delta t=\varepsilon/2$)}\\[3pt]
   $e^{\varepsilon(\frac{1}{2}\mathcal{L}+\xi_{3,s}\mathcal{A})}$\\
   GKSL ($\xi_{3,s}=c_{1,s}-c_m$)
 };
 
-\node[box=oiPurple, text width=2.85cm, minimum height=1.65cm, right=0.52cm of k3] (k4) {
+\node[box=oiPurple, text width=2.85cm, minimum height=1.72cm, right=0.52cm of k3] (k4) {
   \btitle{Factor 4 ($\Delta t=0$)}\\[3pt]
   $e^{-\varepsilon c_{1,s}\mathcal{A}}$\\
   Unitary kick (CPTP)
@@ -92,13 +92,13 @@
 % =====================================================================
 % LAYER 2 (BOTTOM): MATCHED SIGNATURE OBSTRUCTION VS. COMMUTING BOUNDARY
 % =====================================================================
-\coordinate (L2topY) at ($(L1box.south) + (0, -0.92cm)$);
+\coordinate (L2topY) at ($(L1box.south) + (0, -1.12cm)$);
 
-\node[box=oiSlate, text width=4.85cm, minimum height=1.88cm, anchor=north west] (sig2)
+\node[box=oiSlate, text width=5.00cm, minimum height=1.92cm, anchor=north west] (sig2)
   at ($(rho0.west |- L2topY) + (0, -0.58cm)$) {
   \btitle{Degree-2 Signature Indistinguishability}\\[3pt]
   $S_{\le 2}(z_+) = S_{\le 2}(z_-)$ and $M_+ = M_- = 1/4$\\
-  Any degree-2 predictor $F_2$ outputs one value
+  Any degree-2 predictor $F_2$\\outputs a single value
 };
 
 \node[box=oiOrange, text width=5.65cm, minimum height=1.88cm, right=0.62cm of sig2] (obs) {
@@ -125,13 +125,14 @@
   \node[layerframe=oiGreen, fit=(L2title)(sig2)(obs)(comm)] (L2box) {};
 \end{scope}
 
-% Orthogonal connectors from Layer 1 -> Layer 2 clear of L2title!
-\coordinate (midGap) at ($(L1box.south)!0.50!(L2box.north)$);
-\coordinate (dropObs) at ($(obs.north) + (1.20cm, 0)$);
-\draw[oarr, oiBlue, line width=1.2pt] (k2.south) |- (midGap) -| (dropObs);
+% Distinct non-overlapping orthogonal routing lanes between Layer 1 and Layer 2!
+\coordinate (laneBlue) at ($(L1box.south)!0.32!(L2box.north)$);
+\coordinate (lanePurple) at ($(L1box.south)!0.66!(L2box.north)$);
+\coordinate (dropObs) at ($(obs.north) + (0.65cm, 0)$);
+\draw[oarr, oiBlue, line width=1.2pt] (k2.south) -- (k2.south |- laneBlue) -| (dropObs);
 
-\coordinate (dropComm) at ($(comm.north) + (-0.40cm, 0)$);
-\draw[oarr, oiPurple, line width=1.2pt] (k4.south) |- (midGap) -| (dropComm);
+\coordinate (dropComm) at ($(comm.north) + (-0.30cm, 0)$);
+\draw[oarr, oiPurple, line width=1.2pt] (k4.south) -- (k4.south |- lanePurple) -| (dropComm);
 
 \end{tikzpicture}
 \end{document}
