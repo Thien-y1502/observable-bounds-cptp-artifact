@@ -1,0 +1,12 @@
+{
+  "deg3_eps050_over_eps3": 0.001557082678973476,
+  "deg3_eps002_over_eps3": 0.00012258554588084888,
+  "deg3_eps002_over_eps4": 0.006129277294042446,
+  "deg3_eps002_td_over_eps4": 0.0031095387909675343,
+  "two_qubit_analytic_coef": 0.10305702305034822,
+  "two_qubit_eps002_over_eps3": 0.09956828410373485,
+  "two_qubit_min_choi_all": -5.9036957659186475e-16,
+  "ccp_total_grid": 15,
+  "ccp_negative_count": 4,
+  "ccp_min_choi_all": 0.013094289547065147
+}

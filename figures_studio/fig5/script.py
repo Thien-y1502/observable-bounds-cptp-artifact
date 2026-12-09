@@ -29,14 +29,14 @@ asym_abs = np.array([float(r["analytic_asymptote_abs"]) for r in cubic_rows])
 minimax_lb = np.array([float(r["minimax_lb_abs"]) for r in cubic_rows])
 
 preset = qk.apply_style("ieee_journal", base_font=9.8, title_font=10.2, tick_font=9.2, legend_font=9.0)
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.30), constrained_layout=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.30), gridspec_kw={"width_ratios": [1.22, 1.0]}, constrained_layout=True)
 
 # Panel (a): Table II 3rd-order operator word coefficients + Table IV/Sec. VIII-C channel eigenvalues
 labels_a = [
-    r"$\mathcal{L}^2\mathcal{A}$" + "\n(Tab. II)",
-    r"$\mathcal{L}\mathcal{A}\mathcal{L}$" + "\n(Tab. II)",
-    r"$\mathcal{A}\mathcal{L}^2$" + "\n(Tab. II)",
-    r"$\lambda_{\min}(J)$" + "\n(Tab. IV)",
+    r"$\mathcal{L}^2\mathcal{A}$" + "\n(Table II)",
+    r"$\mathcal{L}\mathcal{A}\mathcal{L}$" + "\n(Table II)",
+    r"$\mathcal{A}\mathcal{L}^2$" + "\n(Table II)",
+    r"$\lambda_{\min}(J)$" + "\n(Table IV)",
     r"$\lambda_{\min}^{\mathrm{CCP}}$" + "\n(Sec. VIII-C)",
 ]
 d0 = 1.0 / (8.0 * math.sqrt(3.0))
@@ -71,7 +71,7 @@ qk.ortho_callout(
 )
 
 # Panel (b): Log-log |Delta R(eps)| vs analytic cubic law, minimax lower bound, and commuting null floor
-ax2.loglog(eps, abs_dR, marker="o", linestyle="-", color=qk.OI["blue"], label=r"Observed $|\Delta R(\varepsilon)|$ (Tab. III)")
+ax2.loglog(eps, abs_dR, marker="o", linestyle="-", color=qk.OI["blue"], label=r"Observed $|\Delta R(\varepsilon)|$ (Table III)")
 ax2.loglog(eps, asym_abs, linestyle="--", color=qk.OI["orange"], label=r"Leading $2d_0\eta\varepsilon^3$ law")
 ax2.loglog(eps, minimax_lb, linestyle="-.", color=qk.OI["green"], label=r"Minimax bound $d_0\eta\varepsilon^3/2$")
 comm_floor = float(diag_rows[3]["value"])

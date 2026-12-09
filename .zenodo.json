@@ -1,16 +1,13 @@
 {
   "title": "Observable Lower Bounds and CPTP Realizations for Finite Signatures: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Exact matched second-level control histories, degree-three double-commutator minimax lower bounds, factorwise CPTP realization proofs, and qubit channel diagnostics.",
+  "description": "Exact matched second-level control histories, degree-three double-commutator minimax lower bounds, quartic degree-3-matched stress tests, factorwise CPTP realization proofs, and qubit channel diagnostics.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
   "version": "1.0.0",
   "keywords": [
-    "path-signatures",
-    "open-quantum-systems",
-    "cptp",
-    "minimax-bounds",
-    "gksl"
+    "reproducibility",
+    "scientific-computing"
   ],
   "creators": [
     {
